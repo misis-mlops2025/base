@@ -1,29 +1,39 @@
 from pathlib import Path
 
+import pandas as pd
 from loguru import logger
 from tqdm import tqdm
 import typer
+from sklearn.linear_model import LogisticRegression
+import pickle
 
-from mlops_misis2025.config import MODELS_DIR, PROCESSED_DATA_DIR
+from mlops_misis2025.config import MODELS_DIR, PROCESSED_DATA_DIR, RAW_DATA_DIR, CONFIG_DIR, load_config
 
 app = typer.Typer()
 
 
 @app.command()
 def main(
-    # ---- REPLACE DEFAULT PATHS AS APPROPRIATE ----
     features_path: Path = PROCESSED_DATA_DIR / "features.csv",
     labels_path: Path = PROCESSED_DATA_DIR / "labels.csv",
     model_path: Path = MODELS_DIR / "model.pkl",
-    # -----------------------------------------
+    config_path: Path = CONFIG_DIR / "config.yaml",
 ):
-    # ---- REPLACE THIS WITH YOUR OWN CODE ----
-    logger.info("Training some model...")
-    for i in tqdm(range(10), total=10):
-        if i == 5:
-            logger.info("Something happened for iteration 5.")
-    logger.success("Modeling training complete.")
-    # -----------------------------------------
+    config = load_config(config_path)
+    X_train = pd.read_csv(RAW_DATA_DIR / "X_train.csv")
+    y_train = pd.read_csv(RAW_DATA_DIR / "y_train.csv")
+    logger.info("loaded train data")
+
+    if config.model_params.model_type == "LogisticRegression":
+        model = LogisticRegression()
+        model.fit(X_train, y_train.values.ravel())
+        logger.info("fit model")
+    else:
+        raise NotImplementedError
+
+    with open(model_path, 'wb') as fin:
+        pickle.dump(model, fin)
+    logger.info(f"saved model to {model_path}")
 
 
 if __name__ == "__main__":

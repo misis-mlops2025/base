@@ -1,0 +1,78 @@
+schema: '2.0'
+stages:
+  make_data:
+    cmd: uv run mlops_misis2025/dataset.py
+    deps:
+    - path: mlops_misis2025/dataset.py
+      hash: md5
+      md5: f43e43d65900f40e2bb55ba4cbceae02
+      size: 1207
+    params:
+      configs/config.yaml:
+        random_state: 17
+    outs:
+    - path: data/raw/X_test.csv
+      hash: md5
+      md5: 47cd4b2813a4cbdccdea038a8d92a360
+      size: 78649
+    - path: data/raw/X_train.csv
+      hash: md5
+      md5: 452186773df0beb4e0bc28e365733d88
+      size: 314101
+    - path: data/raw/y_test.csv
+      hash: md5
+      md5: 0af17205c28935ed5fae130b0248e3f1
+      size: 407
+    - path: data/raw/y_train.csv
+      hash: md5
+      md5: 8a667faa2f136705a94303dd4afbffff
+      size: 1607
+  train_model:
+    cmd: uv run mlops_misis2025/modeling/train.py
+    deps:
+    - path: data/raw/X_train.csv
+      hash: md5
+      md5: 452186773df0beb4e0bc28e365733d88
+      size: 314101
+    - path: data/raw/y_train.csv
+      hash: md5
+      md5: 8a667faa2f136705a94303dd4afbffff
+      size: 1607
+    - path: mlops_misis2025/modeling/train.py
+      hash: md5
+      md5: dc35e3c048afe3f23f915fa8dfa8e407
+      size: 1129
+    params:
+      configs/config.yaml:
+        model_params:
+          model_type: LogisticRegression
+        random_state: 17
+    outs:
+    - path: models/model.pkl
+      hash: md5
+      md5: 4e7f1fd6992c6c8757b3bdfff5cf800c
+      size: 1213
+  metrics:
+    cmd: uv run mlops_misis2025/modeling/train.py
+    deps:
+    - path: data/raw/X_test.csv
+      hash: md5
+      md5: 47cd4b2813a4cbdccdea038a8d92a360
+      size: 78649
+    - path: data/raw/y_test.csv
+      hash: md5
+      md5: 0af17205c28935ed5fae130b0248e3f1
+      size: 407
+    - path: mlops_misis2025/modeling/train.py
+      hash: md5
+      md5: dc35e3c048afe3f23f915fa8dfa8e407
+      size: 1129
+    - path: models/model.pkl
+      hash: md5
+      md5: 4e7f1fd6992c6c8757b3bdfff5cf800c
+      size: 1213
+    params:
+      configs/config.yaml:
+        model_params:
+          model_type: LogisticRegression
+        random_state: 17

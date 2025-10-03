@@ -1,0 +1,39 @@
+params:
+  - configs/config.yaml
+
+stages:
+  make_data:
+    cmd: uv run mlops_misis2025/dataset.py
+    deps:
+    - mlops_misis2025/dataset.py
+    params:
+    - configs/config.yaml:
+      - random_state
+    outs:
+    - data/raw/X_test.csv
+    - data/raw/X_train.csv
+    - data/raw/y_test.csv
+    - data/raw/y_train.csv
+  train_model:
+    cmd: uv run mlops_misis2025/modeling/train.py
+    deps:
+    - mlops_misis2025/modeling/train.py
+    - data/raw/X_train.csv
+    - data/raw/y_train.csv
+    params:
+    - configs/config.yaml:
+      - random_state
+      - model_params
+    outs:
+    - models/model.pkl
+  metrics:
+    cmd: uv run mlops_misis2025/modeling/train.py
+    deps:
+    - mlops_misis2025/modeling/train.py
+    - data/raw/X_test.csv
+    - data/raw/y_test.csv
+    - models/model.pkl
+    params:
+    - configs/config.yaml:
+      - random_state
+      - model_params
