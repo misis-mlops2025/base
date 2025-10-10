@@ -9,4 +9,4 @@ ENV MODEL_PATH="/base/models/model.pkl"
 WORKDIR /base
 RUN uv sync
 
-ENTRYPOINT [ "uv", "run", "fastapi", "run", "mlops_misis2025/inference/02_online_inference.py.py", "--port", "80"]
+ENTRYPOINT [ "uv", "run", "fastapi", "run", "/base/mlops_misis2025/inference/02_online_inference.py", "--port", "80"]
