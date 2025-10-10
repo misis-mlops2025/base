@@ -17,6 +17,7 @@ classifiers = [
 ]
 dependencies = [
     "dvc>=3.63.0",
+    "fastapi[standard]>=0.118.3",
     "loguru",
     "mkdocs",
     "pandas>=2.3.3",

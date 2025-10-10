@@ -7,4 +7,4 @@ RUN git clone https://github.com/misis-mlops2025/base.git
 WORKDIR /base
 RUN uv sync
 
-ENTRYPOINT [ "uv run", "dvc", "repro" ]
+ENTRYPOINT [ "uv", "run", "dvc", "repro" ]
