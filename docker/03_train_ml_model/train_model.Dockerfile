@@ -1,7 +1,8 @@
-FROM ghcr.io/astral-sh/uv:python3.13-alpine
+FROM python:3.9-slim
 
-RUN apt -y update && apt -y install git
-RUN git clone https://github.com/misis-mlops2025/base.git 
+RUN apt -y update && apt -y install git 
+RUN pip install uv
+RUN git clone https://github.com/misis-mlops2025/base.git
 
 WORKDIR /base
 RUN uv sync

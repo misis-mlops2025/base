@@ -15,7 +15,7 @@ services:
       MYSQL_PASSWORD: password
       MYSQL_TCP_PORT: 3306
     volumes:
-      - C:\Users\anana\Desktop\projs\2024\mlops_course\data\mysql:/var/lib/mysql/
+      - /Users/avmysh/projs/2025/mlops_course/data/mysql/:/var/lib/mysql/
     deploy:
       resources:
         limits:

@@ -12,10 +12,17 @@ load_dotenv()
 class ModelParams(BaseModel):
     model_type: str 
 
+class SQLParams(BaseModel):
+    username: str
+    password: str
+    database: str
+    ip: str
+
 
 class Config(BaseModel):
     random_state: int 
     model_params: ModelParams
+    sql_params: SQLParams
 
 
 def load_config(config_path) -> Config:
