@@ -5,38 +5,38 @@ stages:
     deps:
     - path: mlops_misis2025/dataset.py
       hash: md5
-      md5: d9e00ffad6da20c79b38dff1bfec6bfe
-      size: 1207
+      md5: 681e05423036fa7eb6969bb02ce0da85
+      size: 1221
     params:
       configs/config.yaml:
         random_state: 17
     outs:
     - path: data/raw/X_test.csv
       hash: md5
-      md5: af1dff6eaeb2ae024b33e0bf494ffd3b
-      size: 39452
+      md5: 850f77c51db00ebdb61b49e50b11a161
+      size: 7839
     - path: data/raw/X_train.csv
       hash: md5
-      md5: 756983c8a5a848d51d70bba6a801c9ae
-      size: 353298
+      md5: 2385866b202839e6d86224bf0317caf0
+      size: 70424
     - path: data/raw/y_test.csv
       hash: md5
-      md5: 30483c134ec2d0955dc61d73f2c35e8a
+      md5: bc2f880e1bee5bdfa29e78058328a96b
       size: 207
     - path: data/raw/y_train.csv
       hash: md5
-      md5: 2f4c6a8119518f8137c1bdd0fbb31753
+      md5: 63097738805b45755554538f051a1820
       size: 1807
   train_model:
     cmd: uv run mlops_misis2025/modeling/train.py
     deps:
     - path: data/raw/X_train.csv
       hash: md5
-      md5: 756983c8a5a848d51d70bba6a801c9ae
-      size: 353298
+      md5: 2385866b202839e6d86224bf0317caf0
+      size: 70424
     - path: data/raw/y_train.csv
       hash: md5
-      md5: 2f4c6a8119518f8137c1bdd0fbb31753
+      md5: 63097738805b45755554538f051a1820
       size: 1807
     - path: mlops_misis2025/modeling/train.py
       hash: md5
@@ -50,18 +50,18 @@ stages:
     outs:
     - path: models/model.pkl
       hash: md5
-      md5: 5a934a4d831d29679c6d47e2e36808b6
-      size: 1213
+      md5: 2d640163b0c764e2623aed650a989817
+      size: 882
   metrics:
     cmd: uv run mlops_misis2025/modeling/predict.py
     deps:
     - path: data/raw/X_test.csv
       hash: md5
-      md5: af1dff6eaeb2ae024b33e0bf494ffd3b
-      size: 39452
+      md5: 850f77c51db00ebdb61b49e50b11a161
+      size: 7839
     - path: data/raw/y_test.csv
       hash: md5
-      md5: 30483c134ec2d0955dc61d73f2c35e8a
+      md5: bc2f880e1bee5bdfa29e78058328a96b
       size: 207
     - path: mlops_misis2025/modeling/predict.py
       hash: md5
@@ -69,8 +69,8 @@ stages:
       size: 1042
     - path: models/model.pkl
       hash: md5
-      md5: 5a934a4d831d29679c6d47e2e36808b6
-      size: 1213
+      md5: 2d640163b0c764e2623aed650a989817
+      size: 882
     params:
       configs/config.yaml:
         model_params:

@@ -21,7 +21,7 @@ def main(
 ):
     config = load_config(config_path)
     logger.info(f"{config=}")
-    X, y = make_classification(n_samples=1000, random_state=config.random_state)
+    X, y = make_classification(n_samples=1000, n_features=4, random_state=config.random_state)
     X = pd.DataFrame(X, columns=[f"feature_{i+1}" for i in range(X.shape[1])])
     y = pd.DataFrame(y, columns=['target'])
     X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.1, random_state=config.random_state)
