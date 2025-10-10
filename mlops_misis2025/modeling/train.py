@@ -25,7 +25,7 @@ def main(
     logger.info("loaded train data")
 
     if config.model_params.model_type == "LogisticRegression":
-        model = LogisticRegression()
+        model = LogisticRegression(C=0.1)
         model.fit(X_train, y_train.values.ravel())
         logger.info("fit model")
     else:

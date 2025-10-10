@@ -24,7 +24,7 @@ def main(
     X, y = make_classification(n_samples=1000, random_state=config.random_state)
     X = pd.DataFrame(X, columns=[f"feature_{i+1}" for i in range(X.shape[1])])
     y = pd.DataFrame(y, columns=['target'])
-    X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=config.random_state)
+    X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.1, random_state=config.random_state)
     X_train.to_csv(RAW_DATA_DIR / "X_train.csv", index=False)
     X_test.to_csv(RAW_DATA_DIR / "X_test.csv", index=False)
     y_train.to_csv(RAW_DATA_DIR / "y_train.csv", index=False)
