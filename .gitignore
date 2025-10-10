@@ -1,6 +1,7 @@
 # Data
 *.csv
 data/mysql/
+data/sql/
 
 # Mac OS-specific storage files
 .DS_Store

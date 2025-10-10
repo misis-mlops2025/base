@@ -10,16 +10,12 @@ stages:
     - configs/config.yaml:
       - random_state
     outs:
-    - data/raw/X_test.csv
-    - data/raw/X_train.csv
     - data/raw/y_test.csv
-    - data/raw/y_train.csv
   train_model:
     cmd: uv run mlops_misis2025/modeling/train.py
     deps:
     - mlops_misis2025/modeling/train.py
-    - data/raw/X_train.csv
-    - data/raw/y_train.csv
+    - data/raw/y_test.csv
     params:
     - configs/config.yaml:
       - random_state
@@ -30,7 +26,6 @@ stages:
     cmd: uv run mlops_misis2025/modeling/predict.py
     deps:
     - mlops_misis2025/modeling/predict.py
-    - data/raw/X_test.csv
     - data/raw/y_test.csv
     - models/model.pkl
     params:

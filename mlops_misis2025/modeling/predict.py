@@ -8,6 +8,7 @@ from sklearn.metrics import roc_auc_score
 import pickle
 
 from mlops_misis2025.config import MODELS_DIR, PROCESSED_DATA_DIR, RAW_DATA_DIR, CONFIG_DIR, load_config
+from mlops_misis2025.utils import get_sql_connection
 
 app = typer.Typer()
 
@@ -20,8 +21,9 @@ def main(
     config_path: Path = CONFIG_DIR / "config.yaml",
 ):
     config = load_config(config_path)
-    X_test = pd.read_csv(RAW_DATA_DIR / "X_test.csv")
-    y_test = pd.read_csv(RAW_DATA_DIR / "y_test.csv")
+    conn = get_sql_connection(config.sql_params)
+    X_test = pd.read_sql_table("X_test", conn)
+    y_test = pd.read_sql_table("y_test", conn)
     logger.info("loaded test data")
 
     with open(model_path, 'rb') as fin:

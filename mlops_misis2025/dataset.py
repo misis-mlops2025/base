@@ -34,6 +34,8 @@ def main(
     y_train.to_sql(con=conn, name="y_train", if_exists='replace', index=False)
     y_test.to_sql(con=conn, name="y_test", if_exists='replace', index=False)
 
+    y_test.to_csv(RAW_DATA_DIR / "y_test.csv", index=False)
+
 
 if __name__ == "__main__":
     app()

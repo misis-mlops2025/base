@@ -21,4 +21,6 @@ $ docker run -it 02_hello_world_with_htop bash
 
 
 # Демо инференса модели
+$ docker compose build --no-cache
+$ 
 

@@ -8,6 +8,7 @@ from sklearn.linear_model import LogisticRegression
 import pickle
 
 from mlops_misis2025.config import MODELS_DIR, PROCESSED_DATA_DIR, RAW_DATA_DIR, CONFIG_DIR, load_config
+from mlops_misis2025.utils import get_sql_connection
 
 app = typer.Typer()
 
@@ -20,8 +21,9 @@ def main(
     config_path: Path = CONFIG_DIR / "config.yaml",
 ):
     config = load_config(config_path)
-    X_train = pd.read_csv(RAW_DATA_DIR / "X_train.csv")
-    y_train = pd.read_csv(RAW_DATA_DIR / "y_train.csv")
+    conn = get_sql_connection(config.sql_params)
+    X_train = pd.read_sql_table("X_train", conn)
+    y_train = pd.read_sql_table("y_train", conn)
     logger.info("loaded train data")
 
     if config.model_params.model_type == "LogisticRegression":

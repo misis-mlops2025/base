@@ -5,43 +5,27 @@ stages:
     deps:
     - path: mlops_misis2025/dataset.py
       hash: md5
-      md5: 681e05423036fa7eb6969bb02ce0da85
-      size: 1221
+      md5: 92aba477a7dc8b7f7ba197af8f25ae6e
+      size: 1454
     params:
       configs/config.yaml:
         random_state: 17
     outs:
-    - path: data/raw/X_test.csv
-      hash: md5
-      md5: 850f77c51db00ebdb61b49e50b11a161
-      size: 7839
-    - path: data/raw/X_train.csv
-      hash: md5
-      md5: 2385866b202839e6d86224bf0317caf0
-      size: 70424
     - path: data/raw/y_test.csv
       hash: md5
       md5: bc2f880e1bee5bdfa29e78058328a96b
       size: 207
-    - path: data/raw/y_train.csv
-      hash: md5
-      md5: 63097738805b45755554538f051a1820
-      size: 1807
   train_model:
     cmd: uv run mlops_misis2025/modeling/train.py
     deps:
-    - path: data/raw/X_train.csv
+    - path: data/raw/y_test.csv
       hash: md5
-      md5: 2385866b202839e6d86224bf0317caf0
-      size: 70424
-    - path: data/raw/y_train.csv
-      hash: md5
-      md5: 63097738805b45755554538f051a1820
-      size: 1807
+      md5: bc2f880e1bee5bdfa29e78058328a96b
+      size: 207
     - path: mlops_misis2025/modeling/train.py
       hash: md5
-      md5: d87e0d5d434da2a127738e78df0fb621
-      size: 1134
+      md5: 857d799c7e581a97e4859b21997bc560
+      size: 1222
     params:
       configs/config.yaml:
         model_params:
@@ -50,27 +34,23 @@ stages:
     outs:
     - path: models/model.pkl
       hash: md5
-      md5: 2d640163b0c764e2623aed650a989817
-      size: 882
+      md5: 2bf4ce93703af69baff1c1a874516603
+      size: 747
   metrics:
     cmd: uv run mlops_misis2025/modeling/predict.py
     deps:
-    - path: data/raw/X_test.csv
-      hash: md5
-      md5: 850f77c51db00ebdb61b49e50b11a161
-      size: 7839
     - path: data/raw/y_test.csv
       hash: md5
       md5: bc2f880e1bee5bdfa29e78058328a96b
       size: 207
     - path: mlops_misis2025/modeling/predict.py
       hash: md5
-      md5: 0c168ec021b92799914af83082cd0823
-      size: 1042
+      md5: 3644fede6a4cf4512c21b8c9302065fa
+      size: 1130
     - path: models/model.pkl
       hash: md5
-      md5: 2d640163b0c764e2623aed650a989817
-      size: 882
+      md5: 2bf4ce93703af69baff1c1a874516603
+      size: 747
     params:
       configs/config.yaml:
         model_params:
