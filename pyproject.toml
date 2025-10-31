@@ -16,10 +16,19 @@ classifiers = [
     
 ]
 dependencies = [
+    "boto3>=1.40.54",
+    "catboost>=1.2.8",
     "dvc>=3.63.0",
     "fastapi[standard]>=0.118.3",
+    "gepa>=0.0.17",
+    "hyperopt>=0.2.7",
+    "jupyter>=1.1.1",
+    "litellm>=1.78.2",
     "loguru",
     "mkdocs",
+    "mlflow==3.5.0",
+    "numpy>=2.3.3",
+    "openai>=2.4.0",
     "pandas>=2.3.3",
     "pip",
     "psycopg2-binary>=2.9.11",
@@ -31,6 +40,10 @@ dependencies = [
     "ruff",
     "scikit-learn>=1.7.2",
     "sqlalchemy>=2.0.43",
+    "tensorflow>=2.20.0",
+    "torch>=2.9.0",
+    "torchinfo>=1.8.0",
+    "torchvision>=0.24.0",
     "tqdm",
     "typer",
 ]
